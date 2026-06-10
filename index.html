@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabry Benyahia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F2F0ED;
+  --surface: #FFFFFF;
+  --text: #181614;
+  --muted: #888480;
+  --soft: #B8B4AF;
+  --accent: #D0504A;
+  --accent-bg: #FBF0EF;
+  --border: rgba(0,0,0,0.08);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  min-height: 100svh;
+}
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 72px 24px 80px;
+}
+
+/* HERO */
+.hero {
+  margin-bottom: 52px;
+}
+
+.tag-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.tag.hot {
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-color: transparent;
+}
+
+.name {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(44px, 12vw, 64px);
+  font-weight: 400;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+.name span {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.intro {
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 400px;
+}
+
+/* BIO CARD */
+.bio-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+}
+
+.card-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 14px;
+}
+
+.bio-quote {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.bio-body {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.bio-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 400;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.bio-more-btn:hover { opacity: 0.75; }
+
+.bio-more-btn svg { width: 13px; height: 13px; }
+
+/* LINK CARDS */
+.links-section { display: flex; flex-direction: column; gap: 10px; }
+
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.link-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+}
+
+.link-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.link-icon svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.ic-agency  { background: #F0EDE8; }
+.ic-agency svg { stroke: #7A6A50; }
+
+.ic-film    { background: #EEF0F8; }
+.ic-film svg { stroke: #4A5A9A; }
+
+.ic-video   { background: #FCEEED; }
+.ic-video svg { stroke: var(--accent); }
+
+.link-body  { flex: 1; min-width: 0; }
+
+.link-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.link-sub {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 300;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link-arrow {
+  font-size: 14px;
+  color: var(--soft);
+  flex-shrink: 0;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.link-card:hover .link-arrow {
+  color: var(--text);
+  transform: translateX(2px);
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-sig {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.footer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.4;
+}
+
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(242,240,237,0.97);
+  z-index: 50;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-overlay.open { display: block; }
+
+.modal-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.modal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 400;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--muted);
+  margin-bottom: 40px;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.modal-back:hover { color: var(--text); }
+.modal-back svg { width: 14px; height: 14px; stroke-width: 2; }
+
+.modal-heading {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 36px;
+}
+
+.modal-p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.85;
+  font-weight: 300;
+  margin-bottom: 22px;
+}
+
+/* FADE IN */
+@keyframes up {
+  from { opacity:0; transform:translateY(14px); }
+  to   { opacity:1; transform:none; }
+}
+
+.page > * { animation: up 0.5s ease both; }
+.hero         { animation-delay: 0.05s; }
+.bio-card     { animation-delay: 0.15s; }
+.links-section{ animation-delay: 0.25s; }
+.footer       { animation-delay: 0.32s; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="tag-row">
+      <span class="tag hot">Acteur</span>
+      <span class="tag">Alès · Marseille</span>
+      <span class="tag">Intermittent du spectacle</span>
+    </div>
+    <h1 class="name">Sabry<br><span>Benyahia</span></h1>
+    <p class="intro">Singulier par nature, pas par calcul. Un regard nourri par le foot, les mangas, et une enfance de quartier.</p>
+  </div>
+
+  <div class="bio-card">
+    <p class="card-label">À propos</p>
+    <p class="bio-quote">« J'ai trop d'imagination dans la tête pour la garder enfermée. »</p>
+    <p class="bio-body">Né en 1998 à Alès, ancien espoir du football repéré par le TFC, Sabry se réoriente vers le jeu d'acteur après une période difficile et obtient son intermittence en 2024. Tournage d'un long métrage prévu en juin 2026.</p>
+    <button class="bio-more-btn" onclick="openBio()">
+      Biographie complète
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <div class="links-section">
+
+    <a class="link-card" href="https://www.virtuozagency.fr/acting/sabry.b" target="_blank" rel="noopener">
+      <div class="link-icon ic-agency">
+        <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+      </div>
+      <div class="link-body">
+        <div class="link-title">Virtuoza Agency</div>
+        <div class="link-sub">Fiche agent officielle</div>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a class="link-card" href="https://www.lareplique.org/immersion-cinema?modal_page=comedien&modal_detail_id=sabry-zaynadine" target="_blank" rel="noopener">
+      <div class="link-icon ic-film">
+        <svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M3 8h4M17 8h4M3 16h4M17 16h4M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>
+      </div>
+      <div class="link-body">
+        <div class="link-title">La Réplique</div>
+        <div class="link-sub">Immersion Cinéma · Profil comédien</div>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <a class="link-card" href="https://www.youtube.com/watch?v=efg7hmgdPuk&t=11s" target="_blank" rel="noopener">
+      <div class="link-icon ic-video">
+        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98" style="fill:var(--accent);stroke:none"/></svg>
+      </div>
+      <div class="link-body">
+        <div class="link-title">Culturebox — « J'aime à dire »</div>
+        <div class="link-sub">France Télévisions · Éloquence</div>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+  </div>
+
+  <footer class="footer">
+    <span class="footer-sig">Sabry Benyahia</span>
+    <div class="footer-dot"></div>
+  </footer>
+
+</div>
+
+<!-- MODAL BIOGRAPHIE -->
+<div class="modal-overlay" id="bioModal">
+  <div class="modal-inner">
+    <button class="modal-back" onclick="closeBio()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Retour
+    </button>
+
+    <h2 class="modal-heading">Biographie</h2>
+
+    <p class="modal-p">Sabry Zinédine Benyahia naît le 20 juillet 1998 à Alès, dans le quartier populaire des Cévennes. Son prénom porte déjà un projet : Sabri comme Sabri Lamouchi, Zinédine comme Zidane — son père a décidé de faire de lui un footballeur. Troisième enfant d'une famille algérienne de troisième génération, il grandit entre un grand frère pianiste au conservatoire, un autre crack du ballon, une mère pilier de la maison, un père passionné de technologie, et un chien labrador légendaire dans tout Alès : Yoshi.</p>
+
+    <p class="modal-p">L'enfance est libre et chaotique. La maison ne désemplit jamais. La télé tourne en permanence — Dragon Ball Z, Ken le Survivant, PlayStation 2, piles de CD gravés. Sabry apprend à lire avec Pokémon. Sa voisine tient le petit cinéma d'Alès : il y passe ses après-midis entiers, voit des films toutes les semaines, quasiment jamais payants.</p>
+
+    <p class="modal-p">Au foot, il est très vite considéré comme un phénomène. Vision du jeu, ambidextrie, sens de l'espace. Il rejoint le Nîmes Olympique en U17, 50 minutes de route aller-retour chaque soir après l'école, puis est repéré par le TFC Toulouse lors d'un tournoi international.</p>
+
+    <p class="modal-p">Mais son corps ne suit pas. Osgood-Schlatter, douleurs de croissance, puis une blessure au visage en match amical — pommette et plancher orbital enfoncés. Une opération maxillo-faciale de six heures. Des broches métalliques. Deux L1 ratées. L'écroulement d'une image de lui-même construite trop haute depuis trop longtemps.</p>
+
+    <p class="modal-p">La dépression arrive. Des pelades. 63 kilos pour 1m86. La maladie de Ménière et ses vertiges. C'est au fond de cette période, à la mission locale d'Alès, qu'il dit pour la première fois à voix haute : <em>« Je veux être acteur. Je veux travailler dans le cinéma. »</em> La conseillère lui propose un stage à Leclerc. Il ne lâche pas.</p>
+
+    <p class="modal-p">Il s'inscrit au conservatoire municipal, prend le train pour un casting à Marseille, rencontre Sam Khebizi des Têtes de l'Art, intègre le programme Immersion Cinéma de La Réplique. En 2023, reçu à la CinéFabrique de Lyon après trois tours de concours, il décline — persuadé que l'école n'est pas son chemin.</p>
+
+    <p class="modal-p">Il est porte-parole de La Réplique au Festival de Cannes, remporte un concours d'éloquence pour Culturebox sur France Télévisions, joue une pièce d'Edward Bond en anglais à Londres à l'English Speaking Union, et réalise un court métrage documentaire présenté à New York.</p>
+
+    <p class="modal-p">En 2024, il obtient son intermittence du spectacle. Il prépare actuellement le tournage d'un long métrage confidentiel prévu en France et en Espagne à partir de juin 2026. Sa singularité — longtemps perçue comme un obstacle par les castings — est devenue sa signature.</p>
+  </div>
+</div>
+
+<script>
+  function openBio() {
+    document.getElementById('bioModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeBio() {
+    document.getElementById('bioModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+</script>
+
+</body>
+</html>
